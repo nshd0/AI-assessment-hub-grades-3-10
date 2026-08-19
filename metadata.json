@@ -1,0 +1,6 @@
+{
+  "name": "CBSE AI Assessment Hub",
+  "description": "A comprehensive platform for CBSE Grade 8-10 Artificial Intelligence curriculum assessments, featuring AI-generated question banks, student testing, and detailed PDF report generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

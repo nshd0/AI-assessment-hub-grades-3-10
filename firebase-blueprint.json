@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["super-admin", "admin", "teacher", "viewer", "student"] },
+        "schoolId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "School": {
+      "title": "School",
+      "description": "School details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Educational grade level",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 50 },
+        "curricularStage": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "Unit of study",
+      "type": "object",
+      "properties": {
+        "gradeId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "gradeId"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Lesson within a unit",
+      "type": "object",
+      "properties": {
+        "gradeId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "gradeId", "unitId"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple choice question",
+      "type": "object",
+      "properties": {
+        "gradeId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "questionText": { "type": "string", "maxLength": 1000 },
+        "correctOption": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 1000 },
+        "difficulty": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "approved", "archived"] }
+      },
+      "required": ["questionText", "correctOption"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Student assessment submission",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentDetails": { "type": "object" },
+        "gradeId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "score": { "type": "number" },
+        "percentage": { "type": "number" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "reportUrl": { "type": "string" }
+      },
+      "required": ["studentDetails", "status"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "timer": { "type": "boolean" },
+        "timerDuration": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Users"
+    },
+    "schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Schools"
+    },
+    "grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" },
+      "description": "Grades"
+    },
+    "units/{unitId}": {
+      "schema": { "$ref": "#/entities/Unit" },
+      "description": "Units"
+    },
+    "lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Lessons"
+    },
+    "questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Questions"
+    },
+    "assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Assessments"
+    },
+    "settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Settings"
+    }
+  }
+}
