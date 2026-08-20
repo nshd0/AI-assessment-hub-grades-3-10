@@ -17,9 +17,11 @@ export default function SelectGrade() {
   useEffect(() => {
     const fetchGrades = async () => {
       try {
-        const q = query(collection(db, 'grades'), where('active', '==', true), orderBy('displayOrder'));
+        const q = query(collection(db, 'grades'), where('active', '==', true));
         const snap = await getDocs(q);
-        const data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Grade));
+        let data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Grade));
+        // Sort in memory to avoid composite index requirement
+        data.sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
         setGrades(data);
       } catch (err) {
         console.error(err);

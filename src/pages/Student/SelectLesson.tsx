@@ -22,9 +22,12 @@ export default function SelectLesson() {
 
     const fetchLessons = async () => {
       try {
-        const q = query(collection(db, 'lessons'), where('gradeId', '==', gradeId), where('active', '==', true), orderBy('displayOrder'));
+        const q = query(collection(db, 'lessons'), where('gradeId', '==', gradeId));
         const snap = await getDocs(q);
-        const data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Lesson));
+        let data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Lesson));
+        // Sort and filter in memory to avoid composite index error
+        data = data.filter(lesson => lesson.active === true);
+        data.sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
         setLessons(data);
       } catch (err) {
         console.error(err);
